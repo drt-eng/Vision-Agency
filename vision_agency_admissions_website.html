@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISION Agency – China Admissions</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #B8860B;
+    --gold-light: #F5E6C8;
+    --gold-mid: #D4A42A;
+    --navy: #0D1B2A;
+    --navy-mid: #1A2E44;
+    --navy-light: #243B55;
+    --cream: #FDFAF4;
+    --text: #1A1A2E;
+    --muted: #5A6478;
+    --border: rgba(184,134,11,0.2);
+    --white: #ffffff;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(13,27,42,0.97); backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(184,134,11,0.3);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between; height: 64px;
+  }
+  .nav-logo { font-family: 'Playfair Display', serif; color: var(--gold-mid); font-size: 1.4rem; letter-spacing: 0.12em; font-weight: 700; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--gold-mid); }
+  .nav-cta { background: var(--gold); color: var(--navy) !important; padding: 0.45rem 1.1rem; border-radius: 4px; font-weight: 500 !important; }
+  .nav-cta:hover { background: var(--gold-mid) !important; color: var(--navy) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-mid) 50%, #0a2540 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 6rem 2rem 4rem;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(184,134,11,0.12) 0%, transparent 70%);
+  }
+  .hero-badge {
+    display: inline-block; border: 1px solid var(--gold); color: var(--gold-mid);
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500;
+    padding: 0.4rem 1.2rem; border-radius: 2px; margin-bottom: 2rem;
+    background: rgba(184,134,11,0.08);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif; font-size: clamp(2.4rem, 5vw, 4rem);
+    color: var(--white); line-height: 1.15; font-weight: 700; margin-bottom: 1.2rem; position: relative;
+  }
+  .hero h1 span { color: var(--gold-mid); }
+  .hero p { font-size: 1.05rem; color: rgba(255,255,255,0.65); max-width: 560px; line-height: 1.75; margin-bottom: 2.5rem; position: relative; }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; position: relative; }
+  .btn-primary {
+    background: var(--gold); color: var(--navy); padding: 0.85rem 2rem;
+    border-radius: 4px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    letter-spacing: 0.04em; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-mid); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3); color: rgba(255,255,255,0.85);
+    padding: 0.85rem 2rem; border-radius: 4px; text-decoration: none;
+    font-weight: 400; font-size: 0.9rem; transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold-mid); }
+  .hero-stats {
+    position: relative; display: flex; gap: 3rem; margin-top: 5rem;
+    border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; flex-wrap: wrap; justify-content: center;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold-mid); font-weight: 700; }
+  .hero-stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.5); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.25rem; }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-label { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); font-weight: 500; margin-bottom: 0.75rem; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3vw, 2.6rem); font-weight: 700; color: var(--navy); line-height: 1.2; margin-bottom: 1rem; }
+  .section-title span { color: var(--gold); }
+  .section-sub { color: var(--muted); font-size: 0.95rem; line-height: 1.7; max-width: 580px; margin-bottom: 3rem; }
+
+  /* PROGRAMS */
+  #programs { background: var(--white); }
+  .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .program-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 1.75rem;
+    background: var(--cream); transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .program-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: var(--gold); opacity: 0; transition: opacity 0.2s;
+  }
+  .program-card:hover { border-color: rgba(184,134,11,0.5); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(13,27,42,0.08); }
+  .program-card:hover::before { opacity: 1; }
+  .program-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .program-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 600; color: var(--navy); margin-bottom: 0.75rem; }
+  .program-meta { display: flex; flex-direction: column; gap: 0.4rem; }
+  .program-meta-row { display: flex; justify-content: space-between; font-size: 0.8rem; }
+  .program-meta-label { color: var(--muted); }
+  .program-meta-value { font-weight: 500; color: var(--navy); }
+  .program-cert { display: inline-block; background: var(--gold-light); color: var(--gold); font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 600; padding: 0.25rem 0.7rem; border-radius: 2px; margin-top: 1rem; }
+
+  /* FEES TABLE */
+  #fees { background: var(--navy); }
+  #fees .section-label { color: var(--gold-mid); }
+  #fees .section-title { color: var(--white); }
+  #fees .section-sub { color: rgba(255,255,255,0.55); }
+  .fees-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .fee-card { background: rgba(255,255,255,0.05); border: 1px solid rgba(184,134,11,0.25); border-radius: 8px; padding: 1.5rem; text-align: center; }
+  .fee-item { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 0.5rem; }
+  .fee-amount { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--gold-mid); font-weight: 700; }
+  .fee-unit { font-size: 0.72rem; color: rgba(255,255,255,0.4); margin-top: 0.3rem; }
+  .fees-note { margin-top: 1.5rem; padding: 1rem 1.5rem; background: rgba(184,134,11,0.08); border: 1px solid rgba(184,134,11,0.2); border-radius: 6px; font-size: 0.82rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* SCHOLARSHIPS */
+  #scholarships { background: var(--cream); }
+  .scholarship-tabs { display: flex; gap: 0.5rem; margin-bottom: 2rem; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 0.55rem 1.3rem; border-radius: 4px; border: 1px solid var(--border);
+    background: var(--white); color: var(--muted); font-size: 0.82rem; font-weight: 500;
+    cursor: pointer; transition: all 0.2s; font-family: 'DM Sans', sans-serif;
+  }
+  .tab-btn.active { background: var(--navy); color: var(--gold-mid); border-color: var(--navy); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+  .scholarship-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; }
+  .schol-card {
+    border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;
+    background: var(--white); position: relative;
+  }
+  .schol-badge {
+    display: inline-block; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    font-weight: 700; padding: 0.3rem 0.8rem; border-radius: 2px; margin-bottom: 1rem;
+  }
+  .schol-badge.full { background: #E8F5E9; color: #2E7D32; }
+  .schol-badge.partial-70 { background: #FFF8E1; color: #F57F17; }
+  .schol-badge.partial-50 { background: #FEF3E2; color: #E65100; }
+  .schol-badge.partial-30 { background: #EDE7F6; color: #4527A0; }
+  .schol-type { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .schol-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.65; margin-bottom: 1rem; }
+  .schol-meta { font-size: 0.78rem; color: var(--navy); font-weight: 500; }
+  .schol-meta-label { color: var(--muted); font-weight: 400; }
+
+  /* UNDERGRAD */
+  #undergraduate { background: var(--white); }
+  .undergrad-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  @media (max-width: 640px) { .undergrad-grid { grid-template-columns: 1fr; } }
+  .info-block { background: var(--cream); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; }
+  .info-block h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
+  .info-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.5rem 0; font-size: 0.83rem; border-bottom: 1px solid rgba(184,134,11,0.08); }
+  .info-row:last-child { border: none; }
+  .info-key { color: var(--muted); flex: 1; }
+  .info-val { color: var(--navy); font-weight: 500; text-align: right; flex: 1; }
+  .schol-table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.83rem; }
+  .schol-table th { text-align: left; color: var(--muted); font-weight: 500; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; padding: 0.5rem 0; border-bottom: 1px solid var(--border); }
+  .schol-table td { padding: 0.65rem 0; border-bottom: 1px solid rgba(184,134,11,0.08); color: var(--navy); }
+
+  /* ELIGIBILITY */
+  #eligibility { background: var(--cream); }
+  .eligibility-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .elig-card { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; }
+  .elig-icon { width: 36px; height: 36px; background: var(--gold-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+  .elig-text { font-size: 0.83rem; color: var(--muted); line-height: 1.65; }
+
+  /* APPLICATION */
+  #application { background: var(--navy); }
+  #application .section-title { color: var(--white); }
+  #application .section-label { color: var(--gold-mid); }
+  #application .section-sub { color: rgba(255,255,255,0.55); }
+  .steps-list { counter-reset: steps; display: flex; flex-direction: column; gap: 1rem; }
+  .step {
+    counter-increment: steps; background: rgba(255,255,255,0.04); border: 1px solid rgba(184,134,11,0.2);
+    border-radius: 8px; padding: 1.25rem 1.5rem; display: flex; gap: 1.25rem; align-items: flex-start;
+  }
+  .step-num {
+    width: 32px; height: 32px; background: var(--gold); color: var(--navy); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+  }
+  .step-title { font-weight: 500; color: var(--white); font-size: 0.9rem; margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.8rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+  .docs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; margin-top: 2rem; }
+  .doc-item { background: rgba(255,255,255,0.04); border: 1px solid rgba(184,134,11,0.15); border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.8rem; color: rgba(255,255,255,0.65); display: flex; gap: 0.6rem; align-items: flex-start; }
+  .doc-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.25rem; }
+  .service-card { border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; background: var(--cream); }
+  .service-icon { font-size: 1.4rem; margin-bottom: 0.75rem; }
+  .service-name { font-weight: 600; color: var(--navy); margin-bottom: 0.4rem; font-size: 0.9rem; }
+  .service-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.65; }
+
+  /* CONTACT */
+  #contact { background: var(--cream); border-top: 1px solid var(--border); }
+  .contact-cards { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+  .contact-card {
+    flex: 1; min-width: 240px; background: var(--navy); border-radius: 8px;
+    padding: 2rem; text-align: center;
+  }
+  .wa-icon { width: 44px; height: 44px; background: #25D366; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; }
+  .wa-icon svg { width: 24px; height: 24px; fill: white; }
+  .contact-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 0.4rem; }
+  .contact-num { font-family: 'Playfair Display', serif; font-size: 1.05rem; color: var(--gold-mid); font-weight: 600; }
+  .wa-link { display: inline-block; margin-top: 0.8rem; font-size: 0.78rem; color: #25D366; text-decoration: none; border: 1px solid rgba(37,211,102,0.3); padding: 0.35rem 0.9rem; border-radius: 4px; transition: all 0.2s; }
+  .wa-link:hover { background: rgba(37,211,102,0.1); }
+  .agent-fee-banner {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-mid) 100%);
+    border-radius: 8px; padding: 2rem; text-align: center; margin-top: 2rem;
+  }
+  .agent-fee-banner h3 { font-family: 'Playfair Display', serif; color: var(--navy); font-size: 1.4rem; margin-bottom: 0.5rem; }
+  .agent-fee-banner p { color: var(--navy-mid); font-size: 0.85rem; line-height: 1.7; }
+
+  /* FOOTER */
+  footer { background: var(--navy); border-top: 1px solid rgba(184,134,11,0.2); padding: 2rem; text-align: center; }
+  footer p { font-size: 0.75rem; color: rgba(255,255,255,0.3); }
+  footer .brand { font-family: 'Playfair Display', serif; color: var(--gold-mid); font-size: 1rem; margin-bottom: 0.5rem; letter-spacing: 0.12em; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 0 1rem; }
+    section { padding: 3.5rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">VISION</div>
+  <ul class="nav-links">
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#scholarships">Scholarships</a></li>
+    <li><a href="#fees">Fees</a></li>
+    <li><a href="#eligibility">Eligibility</a></li>
+    <li><a href="#application">Apply</a></li>
+    <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-badge">Official Admissions Partner · China</div>
+  <h1>Your Gateway to<br><span>Higher Education in China</span></h1>
+  <p>Full and partial scholarships available for international students. Diploma and undergraduate programs across multiple disciplines.</p>
+  <div class="hero-buttons">
+    <a href="#programs" class="btn-primary">Explore Programs</a>
+    <a href="#application" class="btn-outline">How to Apply</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Programs</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">100%</div><div class="hero-stat-label">Max Scholarship</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">190+</div><div class="hero-stat-label">Quota Slots</div></div>
+    <div class="hero-stat"><div class="hero-stat-num">3</div><div class="hero-stat-label">Scholarship Tiers</div></div>
+  </div>
+</section>
+
+<!-- DIPLOMA PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-label">Diploma Programs</div>
+    <h2 class="section-title">Available <span>Degree Programs</span></h2>
+    <p class="section-sub">3-year diploma programs across engineering, technology, business and language disciplines. Limited quotas — apply early.</p>
+    <div class="programs-grid">
+      <div class="program-card">
+        <div class="program-icon">⚡</div>
+        <div class="program-name">Electrical Automation Technology</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">3 Years</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">25 Students</span></div>
+        </div>
+        <span class="program-cert">Diploma</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">✂️</div>
+        <div class="program-name">Fashion & Clothing Elements Design</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">3 Years</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">30 Students</span></div>
+        </div>
+        <span class="program-cert">Diploma</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">📊</div>
+        <div class="program-name">Big Data Technology</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">3 Years</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">25 Students</span></div>
+        </div>
+        <span class="program-cert">Diploma</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🌐</div>
+        <div class="program-name">International Business</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">3 Years</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">35 Students</span></div>
+        </div>
+        <span class="program-cert">Diploma</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🏗️</div>
+        <div class="program-name">Architectural Engineering Technology</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">3 Years</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">25 Students</span></div>
+        </div>
+        <span class="program-cert">Diploma</span>
+      </div>
+      <div class="program-card">
+        <div class="program-icon">🗣️</div>
+        <div class="program-name">Chinese Language</div>
+        <div class="program-meta">
+          <div class="program-meta-row"><span class="program-meta-label">Duration</span><span class="program-meta-value">1 Year</span></div>
+          <div class="program-meta-row"><span class="program-meta-label">Quota</span><span class="program-meta-value">50 Students</span></div>
+        </div>
+        <span class="program-cert">Certificate</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UNDERGRADUATE -->
+<section id="undergraduate">
+  <div class="container">
+    <div class="section-label">Full Scholarship Program</div>
+    <h2 class="section-title">Undergraduate <span>Degree</span></h2>
+    <p class="section-sub">A prestigious 4-year undergraduate program taught in English for exceptional international students.</p>
+    <div class="undergrad-grid">
+      <div>
+        <div class="info-block">
+          <h3>Program Details</h3>
+          <div class="info-row"><span class="info-key">Major</span><span class="info-val">International Economics & Trade</span></div>
+          <div class="info-row"><span class="info-key">Duration</span><span class="info-val">4 Years</span></div>
+          <div class="info-row"><span class="info-key">Teaching Language</span><span class="info-val">English</span></div>
+          <div class="info-row"><span class="info-key">Enrollment Quota</span><span class="info-val">25–30 Students/year</span></div>
+          <div class="info-row"><span class="info-key">Tuition</span><span class="info-val">14,000 RMB/year</span></div>
+          <div class="info-row"><span class="info-key">Accommodation</span><span class="info-val">2,000 RMB/year</span></div>
+          <div class="info-row"><span class="info-key">Registration Fee</span><span class="info-val">700 RMB/year</span></div>
+          <div class="info-row"><span class="info-key">Insurance</span><span class="info-val">800 RMB/year</span></div>
+        </div>
+        <div class="info-block" style="margin-top:1rem;">
+          <h3>English Proficiency Required</h3>
+          <div class="info-row"><span class="info-key">TOEFL</span><span class="info-val">80+</span></div>
+          <div class="info-row"><span class="info-key">IELTS</span><span class="info-val">6.0+ (min 5.5 per section)</span></div>
+          <div class="info-row"><span class="info-key">Duolingo</span><span class="info-val">95+</span></div>
+          <div class="info-row"><span class="info-key">Native speakers</span><span class="info-val">Exempt</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="info-block">
+          <h3>Scholarship Categories (Annual)</h3>
+          <table class="schol-table">
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Award Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="schol-badge full" style="display:inline-block;">First Class</span></td>
+                <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);">22,000 RMB</td>
+              </tr>
+              <tr>
+                <td><span class="schol-badge partial-70" style="display:inline-block;">Second Class</span></td>
+                <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);">20,000 RMB</td>
+              </tr>
+              <tr>
+                <td><span class="schol-badge partial-50" style="display:inline-block;">Third Class</span></td>
+                <td style="font-family:'Playfair Display',serif;font-weight:700;color:var(--gold);">18,000 RMB</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:1rem;line-height:1.6;">All enrolled foreign students are eligible to apply for the annual scholarship. Awards are based on academic performance and application review.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHOLARSHIPS -->
+<section id="scholarships">
+  <div class="container">
+    <div class="section-label">Financial Aid</div>
+    <h2 class="section-title">Scholarship <span>Options</span></h2>
+    <p class="section-sub">Generous scholarship opportunities available for diploma and language students. Apply at registration or annually in June.</p>
+    <div class="scholarship-tabs">
+      <button class="tab-btn active" onclick="switchTab('diploma')">Diploma Students</button>
+      <button class="tab-btn" onclick="switchTab('language')">Chinese Language</button>
+    </div>
+    <div id="tab-diploma" class="tab-content active">
+      <div class="scholarship-cards">
+        <div class="schol-card">
+          <span class="schol-badge full">Type A — Full</span>
+          <div class="schol-type">Full Scholarship</div>
+          <div class="schol-desc">Complete waiver of tuition and accommodation fees for one academic year.</div>
+          <div class="schol-meta"><span class="schol-meta-label">Application: </span>Year 1 at registration; Year 2&3 in June annually</div>
+          <div class="schol-meta" style="margin-top:0.3rem;"><span class="schol-meta-label">Criteria: </span>Interview + materials review / GPA ranking</div>
+        </div>
+        <div class="schol-card">
+          <span class="schol-badge partial-70">Type B — 70%</span>
+          <div class="schol-type">Partial Scholarship</div>
+          <div class="schol-desc">Waiver of 70% of tuition and accommodation fees for one academic year.</div>
+          <div class="schol-meta"><span class="schol-meta-label">Application: </span>Year 1 at registration; Year 2&3 in June annually</div>
+          <div class="schol-meta" style="margin-top:0.3rem;"><span class="schol-meta-label">Criteria: </span>Interview + materials review / GPA ranking</div>
+        </div>
+        <div class="schol-card">
+          <span class="schol-badge partial-50">Type C — 50%</span>
+          <div class="schol-type">Partial Scholarship</div>
+          <div class="schol-desc">Waiver of 50% of tuition and accommodation fees for one academic year.</div>
+          <div class="schol-meta"><span class="schol-meta-label">Application: </span>Year 1 at registration; Year 2&3 in June annually</div>
+          <div class="schol-meta" style="margin-top:0.3rem;"><span class="schol-meta-label">Criteria: </span>No disciplinary sanctions; no fee arrears required</div>
+        </div>
+      </div>
+      <div style="margin-top:1.5rem;padding:1rem 1.5rem;background:var(--white);border:1px solid var(--border);border-radius:6px;font-size:0.82rem;color:var(--muted);line-height:1.7;">
+        <strong style="color:var(--navy);">Renewal conditions:</strong> Years 2 & 3 renewals are based on GPA ranking from the previous academic year. Students must have no disciplinary sanctions and no outstanding fee arrears.
+      </div>
+    </div>
+    <div id="tab-language" class="tab-content">
+      <div class="scholarship-cards" style="max-width:340px;">
+        <div class="schol-card">
+          <span class="schol-badge partial-30">30% Waiver</span>
+          <div class="schol-type">Language Scholarship</div>
+          <div class="schol-desc">Waiver of 30% of tuition and accommodation fees for the Chinese Language program.</div>
+          <div class="schol-meta"><span class="schol-meta-label">Application: </span>At time of registration</div>
+          <div class="schol-meta" style="margin-top:0.3rem;"><span class="schol-meta-label">Criteria: </span>Comprehensive evaluation of application materials and interview performance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEES -->
+<section id="fees">
+  <div class="container">
+    <div class="section-label">Cost Breakdown</div>
+    <h2 class="section-title" style="color:var(--white);">Annual <span style="color:var(--gold-mid);">Fees Overview</span></h2>
+    <p class="section-sub">All fees are in RMB per academic year. Application fee is 700 RMB per student per year.</p>
+    <div class="fees-grid">
+      <div class="fee-card"><div class="fee-item">Diploma Tuition</div><div class="fee-amount">¥14,000</div><div class="fee-unit">RMB / year</div></div>
+      <div class="fee-card"><div class="fee-item">Language Tuition</div><div class="fee-amount">¥10,000</div><div class="fee-unit">RMB / year</div></div>
+      <div class="fee-card"><div class="fee-item">Accommodation</div><div class="fee-amount">¥2,600</div><div class="fee-unit">Quadruple room / year</div></div>
+      <div class="fee-card"><div class="fee-item">Textbooks</div><div class="fee-amount">¥800</div><div class="fee-unit">RMB / year</div></div>
+      <div class="fee-card"><div class="fee-item">Insurance</div><div class="fee-amount">¥800</div><div class="fee-unit">RMB / year</div></div>
+      <div class="fee-card"><div class="fee-item">Physical Exam</div><div class="fee-amount">~¥550</div><div class="fee-unit">Approx. / year</div></div>
+      <div class="fee-card"><div class="fee-item">Residence Permit</div><div class="fee-amount">¥800</div><div class="fee-unit">RMB / year</div></div>
+      <div class="fee-card"><div class="fee-item">Application Fee</div><div class="fee-amount">¥700</div><div class="fee-unit">RMB / year</div></div>
+    </div>
+    <div class="fees-note">Insurance must be purchased before registering. Specific purchasing procedures will be communicated separately. All fees are subject to change — contact VISION Agency for the latest information.</div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY -->
+<section id="eligibility">
+  <div class="container">
+    <div class="section-label">Who Can Apply</div>
+    <h2 class="section-title">Eligibility <span>Requirements</span></h2>
+    <p class="section-sub">To be considered for admission, all applicants must meet the following criteria.</p>
+    <div class="eligibility-grid">
+      <div class="elig-card"><div class="elig-icon">🎓</div><div class="elig-text">Equivalent to a high school diploma; applicants aged 18–25 years old.</div></div>
+      <div class="elig-card"><div class="elig-icon">🛂</div><div class="elig-text">Non-Chinese citizens holding a valid passport from their home country.</div></div>
+      <div class="elig-card"><div class="elig-icon">❤️</div><div class="elig-text">Physically and mentally healthy, meeting visa and residence permit requirements.</div></div>
+      <div class="elig-card"><div class="elig-icon">💰</div><div class="elig-text">Financial capability to support study and living expenses in China.</div></div>
+      <div class="elig-card"><div class="elig-icon">⚖️</div><div class="elig-text">No criminal record; compliance with laws, university regulations, and respect for local customs.</div></div>
+      <div class="elig-card"><div class="elig-icon">🌍</div><div class="elig-text">Class of 2026 graduates may present a pre-graduation certificate in place of the final diploma.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPLICATION -->
+<section id="application">
+  <div class="container">
+    <div class="section-label">How to Apply</div>
+    <h2 class="section-title">Application <span style="color:var(--gold-mid);">Process</span></h2>
+    <p class="section-sub">A straightforward process from document submission to visa issuance. VISION Agency guides you every step of the way.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <div>
+        <div class="steps-list">
+          <div class="step"><div class="step-num">1</div><div><div class="step-title">Submit Application</div><div class="step-desc">Pay the 700 RMB application fee and submit all required documents through VISION Agency.</div></div></div>
+          <div class="step"><div class="step-num">2</div><div><div class="step-title">Document Review & Interview</div><div class="step-desc">Your materials will be reviewed. An online interview may be scheduled if necessary.</div></div></div>
+          <div class="step"><div class="step-num">3</div><div><div class="step-title">Receive Admission Letter & JW202</div><div class="step-desc">Qualified applicants receive an admission letter and JW202 Visa Application Form.</div></div></div>
+          <div class="step"><div class="step-num">4</div><div><div class="step-title">Pay Agent Fee & Visa Application</div><div class="step-desc">Pay the $1,000 agent fee. VISION Agency assists with your X-visa application at the Chinese embassy.</div></div></div>
+          <div class="step"><div class="step-num">5</div><div><div class="step-title">Travel & Registration</div><div class="step-desc">Register by the specified date. VISION provides airport pickup and accompanies you to the university.</div></div></div>
+        </div>
+      </div>
+      <div>
+        <p style="color:rgba(255,255,255,0.55);font-size:0.8rem;letter-spacing:0.1em;text-transform:uppercase;font-weight:500;margin-bottom:1rem;">Required Documents</p>
+        <div class="docs-grid" style="grid-template-columns:1fr;">
+          <div class="doc-item"><div class="doc-dot"></div>Information page of valid passport</div>
+          <div class="doc-item"><div class="doc-dot"></div>Color ID photo</div>
+          <div class="doc-item"><div class="doc-dot"></div>Notarized highest education certificate & complete academic transcript</div>
+          <div class="doc-item"><div class="doc-dot"></div>Physical examination form (valid 6 months, in English or Chinese)</div>
+          <div class="doc-item"><div class="doc-dot"></div>Official no-criminal-record certificate (issued within 6 months)</div>
+          <div class="doc-item"><div class="doc-dot"></div>Proof of financial guarantee</div>
+          <div class="doc-item"><div class="doc-dot"></div>Personal statement — 1 to 3 minutes (Chinese or English), including study plan</div>
+        </div>
+        <div style="margin-top:1rem;padding:0.9rem 1rem;background:rgba(184,134,11,0.1);border:1px solid rgba(184,134,11,0.25);border-radius:6px;font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.65;">
+          Documents in languages other than English or Chinese must include a certified translation. Original certificates must be presented at enrollment.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="section-label">VISION Agency</div>
+    <h2 class="section-title">We Support You <span>Every Step</span></h2>
+    <p class="section-sub">From your application to settling in, VISION Agency provides end-to-end support so you can focus on your studies.</p>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-icon">🛂</div><div class="service-name">Visa Assistance</div><div class="service-desc">Trained personnel accompany you through the visa application process at the embassy.</div></div>
+      <div class="service-card"><div class="service-icon">✈️</div><div class="service-name">Flight Booking</div><div class="service-desc">We help you find affordable flight options suited to your travel schedule.</div></div>
+      <div class="service-card"><div class="service-icon">🚗</div><div class="service-name">Airport Pickup</div><div class="service-desc">VISION staff meet you at the airport and accompany you directly to the university.</div></div>
+      <div class="service-card"><div class="service-icon">📝</div><div class="service-name">School Registration</div><div class="service-desc">We guide you through the entire university enrollment and registration process.</div></div>
+      <div class="service-card"><div class="service-icon">🏦</div><div class="service-name">Bank Account Setup</div><div class="service-desc">Assistance opening a local bank account so you can manage your finances smoothly.</div></div>
+      <div class="service-card"><div class="service-icon">🛒</div><div class="service-name">Settling In</div><div class="service-desc">Help acquiring day-to-day essentials — rice cookers, hotplates, blankets, and more.</div></div>
+    </div>
+    <div style="margin-top:2rem;padding:1.5rem;background:var(--gold-light);border:1px solid var(--border);border-radius:8px;font-size:0.85rem;color:var(--navy);line-height:1.7;">
+      <strong>Agent Fee:</strong> Upon admission, applicants are required to pay a <strong>$1,000 USD agent fee</strong> before receipt of the JW202 form. Individual service costs vary depending on each student's specific needs. Contact us for a personalised breakdown.
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Get in Touch</div>
+    <h2 class="section-title">Contact <span>VISION Agency</span></h2>
+    <p class="section-sub">Ready to begin your journey? Reach out to our team on WhatsApp — we respond fast.</p>
+    <div class="contact-cards">
+      <div class="contact-card">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-label">China Line</div>
+        <div class="contact-num">+86 150 5776 6855</div>
+        <a href="https://wa.me/8615057766855" class="wa-link">Message on WhatsApp</a>
+      </div>
+      <div class="contact-card">
+        <div class="wa-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </div>
+        <div class="contact-label">Zimbabwe Line</div>
+        <div class="contact-num">+263 77 120 3749</div>
+        <a href="https://wa.me/263771203749" class="wa-link">Message on WhatsApp</a>
+      </div>
+    </div>
+    <div class="agent-fee-banner">
+      <h3>Ready to Apply?</h3>
+      <p>Contact VISION Agency today to begin your application. Our experienced team will guide you from document preparation all the way through to arriving at your university in China.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;margin-top:1.25rem;flex-wrap:wrap;">
+        <a href="https://wa.me/8615057766855" style="background:var(--navy);color:var(--gold-mid);padding:0.75rem 1.75rem;border-radius:4px;text-decoration:none;font-weight:600;font-size:0.88rem;">WhatsApp China</a>
+        <a href="https://wa.me/263771203749" style="background:var(--navy-mid);color:var(--gold-mid);padding:0.75rem 1.75rem;border-radius:4px;text-decoration:none;font-weight:600;font-size:0.88rem;">WhatsApp Zimbabwe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="brand">VISION</div>
+  <p>China Admissions & Student Support Agency · All rights reserved.</p>
+</footer>
+
+<script>
+function switchTab(tab) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  event.target.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+}
+</script>
+</body>
+</html>
